@@ -53,7 +53,7 @@ footer{border-top:1px solid var(--line);padding:26px 0;color:#8995a1;font-size:.
 <label for="problem">Décris le problème ou ta question</label><textarea id="problem" name="problem" rows="6" required placeholder="Quand le problème apparaît-il ? Depuis quand ? Qu'as-tu déjà remarqué ?"></textarea>
 <p class="fine">N'envoie pas de données personnelles inutiles. Si le problème concerne les freins, les pneus, la direction ou un autre élément de sécurité, ne roule pas et fais contrôler la moto par un professionnel.</p>
 <button class="btn" type="submit">Préparer ma demande par e-mail</button>
-<p class="fine">Le formulaire ouvrira ta messagerie avec le message prérempli. Tu devras vérifier puis envoyer toi-même l'e-mail.</p>
+<p class="fine" id="mailHelp">Le bouton ouvre l’application e-mail configurée sur ton appareil. Vérifie le message puis appuie sur Envoyer. Si rien ne s’ouvre, utilise le lien de secours qui apparaîtra ci-dessous.</p><div id="mailFallback" hidden style="margin-top:12px;padding:14px;border:1px solid #536170;border-radius:10px"><strong>Ta messagerie ne s’est pas ouverte ?</strong><p class="fine">Ton appareil n’a peut-être pas d’application e-mail configurée pour les liens e-mail (mailto). Tu peux ouvrir ta messagerie habituelle et écrire à <a href="mailto:graisseetbitume@gmail.com">graisseetbitume@gmail.com</a>.</p><a id="retryMail" class="btn alt" href="mailto:graisseetbitume@gmail.com">Réessayer d’ouvrir l’application e-mail</a></div>
 </form>
 </div></section>
 
@@ -90,7 +90,15 @@ document.getElementById('helpForm').addEventListener('submit', function(e) {
   e.preventDefault();
   const f = new FormData(this);
   const body = ['Bonjour GraisseEtBitume,','','Voici ma demande :','Prénom : '+(f.get('name') || 'Non renseigné'),'Moto : '+f.get('bike'),'Année / kilométrage : '+(f.get('yearBike') || 'Non renseigné'),'','Problème / question :',f.get('problem')].join('\n');
-  window.location.href = 'mailto:graisseetbitume@gmail.com?subject='+encodeURIComponent('Demande d’entraide mécanique moto')+'&body='+encodeURIComponent(body);
+  const mailto = 'mailto:graisseetbitume@gmail.com?subject='+encodeURIComponent('Demande d’entraide mécanique moto')+'&body='+encodeURIComponent(body);
+  const link = document.createElement('a');
+  link.href = mailto;
+  link.style.display = 'none';
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  document.getElementById('retryMail').href = mailto;
+  document.getElementById('mailFallback').hidden = false;
 });
 </script>
 </body></html>
