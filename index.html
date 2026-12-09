@@ -24,7 +24,7 @@ section{padding:74px 0}.head{max-width:670px;margin-bottom:30px}.head h2{font-si
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.step{background:var(--panel);padding:22px;border-left:2px solid var(--orange);border-radius:0 12px 12px 0}.step p{color:var(--muted);margin-bottom:0}
 .split{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center}.info{background:linear-gradient(145deg,#202b36,#121920);border:1px solid var(--line);padding:28px;border-radius:18px}.info .emoji{font-size:2.8rem}
 .faq{max-width:820px}.faq details{border-bottom:1px solid var(--line);padding:17px 0}.faq summary{font-weight:800;cursor:pointer}.faq details p{color:var(--muted)}
-.contact{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:28px;display:flex;justify-content:space-between;align-items:center;gap:18px}
+input,textarea{width:100%;margin:7px 0 18px;padding:13px 14px;border:1px solid #536170;border-radius:9px;background:#0b0e12;color:var(--txt);font:inherit}label{font-weight:750}.contact{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:28px;display:flex;justify-content:space-between;align-items:center;gap:18px}
 footer{border-top:1px solid var(--line);padding:26px 0;color:#8995a1;font-size:.84rem}
 @media(max-width:780px){.links{display:none}.grid,.steps,.split{grid-template-columns:1fr}.hero{padding:68px 0 58px}.contact{align-items:flex-start;flex-direction:column}}
 </style>
@@ -32,45 +32,49 @@ footer{border-top:1px solid var(--line);padding:26px 0;color:#8995a1;font-size:.
 <body>
 <header><div class="wrap"><nav>
 <a class="logo" href="#accueil">GRAISSE<span>ET</span>BITUME</a>
-<div class="links"><a href="#offres">Tarifs</a><a href="#comment">Comment ça marche</a><a href="#apropos">À propos</a><a href="#contact">Contact</a></div>
-<a class="btn" href="#offres">Voir les conseils</a>
+<div class="links"><a href="#demande">Demander de l'aide</a><a href="#comment">Comment ça marche</a><a href="#apropos">À propos</a><a href="#contact">Contact</a></div>
+<a class="btn" href="#demande">Décrire mon problème</a>
 </nav></div></header>
 <main>
 <section class="hero" id="accueil"><div class="wrap">
-<div class="kicker">Conseils en mécanique moto par messages</div>
+<div class="kicker">Entraide et orientation mécanique moto</div>
 <h1>Ta moto te pose un problème ?<br><em>On cherche la solution.</em></h1>
-<p>Avec GraisseEtBitume, échange par messages pour mieux comprendre une panne, préparer un entretien ou obtenir des conseils adaptés à ta moto. Simple, pratique et à distance.</p>
-<div class="actions"><a class="btn" href="#offres">Découvrir les tarifs</a><a class="btn alt" href="#contact">Poser une question</a></div>
-<div class="subnote">Conseils personnalisés par messages · Paiement via PayPal · Réponse après réception de ta demande</div>
+<p>Avec GraisseEtBitume, décris le problème rencontré sur ta moto et obtiens des pistes pour mieux comprendre la situation. Un projet d’entraide porté par un étudiant en formation de mécanique moto.</p>
+<div class="actions"><a class="btn" href="#demande">Décrire mon problème</a><a class="btn alt" href="#apropos">En savoir plus</a></div>
+<div class="subnote">Entraide gratuite · Réponse par e-mail selon mes disponibilités</div>
 </div></section>
 
-<section id="offres"><div class="wrap">
-<div class="head"><div class="kicker">Les offres GraisseEtBitume</div><h2>Choisis ton niveau d'accompagnement</h2><p>Tu paies la prestation, puis tu envoies ta question par message avec les informations utiles sur ta moto.</p></div>
-<div class="grid">
-<article class="card"><div class="tag">Pour une question précise</div><h3>Question mécanique</h3><div class="price">9 € <small>/ demande</small></div><p>Un premier avis sur une question d'entretien ou de fonctionnement.</p><ul><li>Une question détaillée</li><li>Réponse personnalisée par messages</li><li>Premières pistes et conseils</li></ul><a class="btn" href="https://www.paypal.me/GraisseEtBitume/9">Payer 9 € avec PayPal</a></article>
-<article class="card best"><div class="tag">Le plus complet</div><h3>Aide au diagnostic</h3><div class="price">25 € <small>/ demande</small></div><p>Pour mieux comprendre un symptôme et savoir quels contrôles envisager.</p><ul><li>Analyse des symptômes décrits</li><li>Questions complémentaires par messages</li><li>Liste de vérifications conseillées</li></ul><a class="btn" href="https://www.paypal.me/GraisseEtBitume/25">Payer 25 € avec PayPal</a></article>
-<article class="card"><div class="tag">Accompagnement approfondi</div><h3>Suivi personnalisé</h3><div class="price">49 € <small>/ session</small></div><p>Un accompagnement par messages pour avancer étape par étape.</p><ul><li>Échange approfondi</li><li>Conseils étape par étape</li><li>Suivi par messages pendant la session</li></ul><a class="btn" href="https://www.paypal.me/GraisseEtBitume/49">Payer 49 € avec PayPal</a></article>
-</div>
+<section id="demande"><div class="wrap">
+<div class="head"><div class="kicker">Demande d'entraide</div><h2>Quel problème rencontres-tu ?</h2><p>Décris ta moto et ce que tu observes. Je pourrai te répondre avec des pistes de réflexion, dans la limite de mes connaissances et de ma formation.</p></div>
+<form class="card" id="helpForm">
+<label for="name">Ton prénom (facultatif)</label><input id="name" name="name" autocomplete="given-name" placeholder="Prénom">
+<label for="bike">Moto (marque et modèle)</label><input id="bike" name="bike" required placeholder="Ex. : Yamaha MT-07">
+<label for="yearBike">Année et kilométrage (si connus)</label><input id="yearBike" name="yearBike" placeholder="Ex. : 2018, 32 000 km">
+<label for="problem">Décris le problème ou ta question</label><textarea id="problem" name="problem" rows="6" required placeholder="Quand le problème apparaît-il ? Depuis quand ? Qu'as-tu déjà remarqué ?"></textarea>
+<p class="fine">N'envoie pas de données personnelles inutiles. Si le problème concerne les freins, les pneus, la direction ou un autre élément de sécurité, ne roule pas et fais contrôler la moto par un professionnel.</p>
+<button class="btn" type="submit">Préparer ma demande par e-mail</button>
+<p class="fine">Le formulaire ouvrira ta messagerie avec le message prérempli. Tu devras vérifier puis envoyer toi-même l'e-mail.</p>
+</form>
 </div></section>
 
 <section id="comment" style="background:#0e1319"><div class="wrap">
 <div class="head"><div class="kicker">Facile en 3 étapes</div><h2>Comment fonctionne GraisseEtBitume ?</h2></div>
 <div class="steps">
-<div class="step"><b>01 — Choisis ton offre</b><p>Sélectionne la prestation adaptée à ta question.</p></div>
-<div class="step"><b>02 — Paie avec PayPal</b><p>Le bouton t'envoie vers la page de paiement PayPal.</p></div>
-<div class="step"><b>03 — Envoie tes messages</b><p>Envoie ton modèle, l'année, le kilométrage, les symptômes et des photos si besoin à l'adresse de contact du site.</p></div>
+<div class="step"><b>01 — Décris ta moto</b><p>Indique la marque, le modèle, l'année et le kilométrage si tu les connais.</p></div>
+<div class="step"><b>02 — Explique ce que tu observes</b><p>Décris les symptômes, le contexte et les éventuelles interventions déjà réalisées.</p></div>
+<div class="step"><b>03 — Envoie ta demande</b><p>Le formulaire prépare un e-mail que tu peux relire et envoyer toi-même.</p></div>
 </div>
 </div></section>
 
 <section id="apropos"><div class="wrap split">
-<div><div class="kicker">À propos de GraisseEtBitume</div><h2>Des explications mécaniques claires, sans jargon inutile.</h2><p class="muted">GraisseEtBitume propose des conseils mécaniques moto à distance, par messages. L'objectif est de t'aider à mieux comprendre ta moto, à identifier les vérifications pertinentes et à préparer tes prochaines étapes.</p><p class="muted"><strong>Important :</strong> un échange à distance ne permet pas de confirmer une panne avec certitude et ne remplace pas l'inspection d'un mécanicien qualifié. Pour les freins, pneus, direction, cadre ou tout élément de sécurité, fais contrôler la moto par un professionnel avant de rouler.</p></div>
+<div><div class="kicker">À propos de GraisseEtBitume</div><h2>Des explications mécaniques claires, sans jargon inutile.</h2><p class="muted">GraisseEtBitume est un projet d'entraide créé par un étudiant en formation de mécanicien moto. L'objectif est d'échanger autour des problèmes rencontrés et de proposer des pistes de réflexion selon mes connaissances actuelles.</p><p class="muted"><strong>Important :</strong> Je suis encore en formation : mes réponses ne constituent pas un diagnostic professionnel et peuvent être incomplètes. Un échange à distance ne permet pas de confirmer une panne et ne remplace jamais l'inspection d'un mécanicien qualifié. Pour les freins, pneus, direction, cadre ou tout élément de sécurité, fais contrôler la moto par un professionnel avant de rouler.</p></div>
 <div class="info"><div class="emoji">🏍️</div><h3>Pour une réponse plus utile</h3><p class="muted">Dans ton premier message, indique la marque, le modèle, l'année, le kilométrage, les symptômes, les réparations déjà effectuées et joins des photos ou vidéos si elles sont pertinentes.</p></div>
 </div></section>
 
 <section style="background:#0e1319"><div class="wrap faq">
 <div class="head"><div class="kicker">FAQ</div><h2>Questions fréquentes</h2></div>
-<details><summary>Comment vais-je recevoir les conseils ?</summary><p>Les échanges se font par e-mail à graisseetbitume@gmail.com. Ajoute les photos et détails utiles à ta demande.</p></details>
-<details><summary>Le paiement est-il sécurisé ?</summary><p>Le bouton ouvre PayPal et le paiement est traité par PayPal selon les conditions de ton compte et de la plateforme.</p></details>
+<details><summary>Comment vais-je recevoir les conseils ?</summary><p>Les demandes sont préparées par le formulaire et envoyées par e-mail à graisseetbitume@gmail.com. Tu dois valider l'envoi depuis ta messagerie.</p></details>
+
 <details><summary>Le diagnostic est-il garanti ?</summary><p>Non. Un diagnostic certain nécessite souvent une inspection et des tests physiques. Les conseils à distance sont des pistes d'orientation, pas une garantie de réparation.</p></details>
 </div></section>
 
@@ -79,6 +83,14 @@ footer{border-top:1px solid var(--line);padding:26px 0;color:#8995a1;font-size:.
 <a class="btn" href="mailto:graisseetbitume@gmail.com?subject=Demande%20de%20conseil%20moto">Envoyer un e-mail</a>
 </div></div></section>
 </main>
-<footer><div class="wrap">© <span id="year"></span> GraisseEtBitume · Tous droits réservés<br>Avant toute vente, complète les mentions légales, CGV, politique de confidentialité, modalités de rétractation et coordonnées du vendeur conformément aux règles applicables.</div></footer>
-<script>document.getElementById('year').textContent=new Date().getFullYear()</script>
+<footer><div class="wrap">© <span id="year"></span> GraisseEtBitume · Projet personnel d'entraide mécanique moto · Aucun service payant proposé.</div></footer>
+<script>
+document.getElementById('year').textContent=new Date().getFullYear();
+document.getElementById('helpForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+  const f = new FormData(this);
+  const body = ['Bonjour GraisseEtBitume,','','Voici ma demande :','Prénom : '+(f.get('name') || 'Non renseigné'),'Moto : '+f.get('bike'),'Année / kilométrage : '+(f.get('yearBike') || 'Non renseigné'),'','Problème / question :',f.get('problem')].join('\n');
+  window.location.href = 'mailto:graisseetbitume@gmail.com?subject='+encodeURIComponent('Demande d’entraide mécanique moto')+'&body='+encodeURIComponent(body);
+});
+</script>
 </body></html>
